@@ -68,6 +68,7 @@ def read_profile(path):
     return rows
 
 
+# Orientation is optional because the input profiles may already run in the same direction.
 def maybe_reverse(rows, mode):
     if mode == "all":
         x0 = rows[0][0]
@@ -93,6 +94,7 @@ def normalize_profile(rows):
     y_values = [y for _, y in rows]
     ymin = min(y_values)
     ymax = max(y_values)
+    # Each ROI uses its own intensity range. A flat profile is represented by zeros.
     yrange = ymax - ymin
 
     norm = []
@@ -107,6 +109,7 @@ def interpolate(norm_rows, x_common):
     xs = [x for x, _ in norm_rows]
     ys = [y for _, y in norm_rows]
     out = []
+    # Advance through the sorted input coordinates as the common grid increases.
     j = 0
     for x in x_common:
         if x <= xs[0]:
